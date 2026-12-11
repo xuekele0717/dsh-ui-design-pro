@@ -15,6 +15,7 @@
 ## 安装
 
 ```bash
+# 已发布到 npm/私有 registry 时：
 dsh plugin --profile web add dsh-ui-design-pro
 ```
 
