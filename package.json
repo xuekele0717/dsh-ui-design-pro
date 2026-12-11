@@ -1,0 +1,59 @@
+{
+  "name": "dsh-ui-design-pro",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "author": "xuekele0717",
+  "description": "UI 设计 Pro —— DeepSeek Harness 的前端设计知识库增强版：400+ 可复用设计卡片（可交互 demo）、每项实现提示词、适用/不适用场景，并带 ui_design_pro 工具供 agent 检索套用。基于 @philomelcc/dsh-ui-design（MIT）扩展。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "ui-design",
+    "design-system",
+    "knowledge-base"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xuekele0717/dsh-ui-design-pro.git"
+  },
+  "homepage": "https://github.com/xuekele0717/dsh-ui-design-pro",
+  "bugs": {
+    "url": "https://github.com/xuekele0717/dsh-ui-design-pro/issues"
+  },
+  "scripts": {
+    "site": "node scripts/build-site-data.mjs && node site/serve.mjs",
+    "site:build": "node scripts/build-site-data.mjs",
+    "export": "node scripts/export-data.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "设计规范.md",
+    "data"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
