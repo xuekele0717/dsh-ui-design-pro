@@ -70,6 +70,18 @@ window.__ModuleLoader__.load({
 .uid-copy { appearance:none; flex:0 0 auto; width:20px; height:20px; padding:0; display:grid; place-items:center; border:0; border-radius:5px; background:transparent; color:${C.label3}; cursor:pointer; opacity:.55; transition:opacity .15s, color .15s, background .15s; }
 .uid-copy:hover { opacity:1; color:${C.brand}; background:${C.bg2}; }
 .uid-copy.copied { opacity:1; color:${C.green}; }
+.uid-delcard { appearance:none; position:absolute; top:8px; right:8px; z-index:2; width:28px; height:28px; padding:0; display:grid; place-items:center; border:1px solid ${C.border1}; border-radius:8px; background:color-mix(in srgb,${C.bgBase} 82%,transparent); color:${C.label2}; cursor:pointer; opacity:0; transform:translateY(-2px); transition:opacity .16s, transform .16s, color .16s, border-color .16s, background .16s; backdrop-filter:blur(6px); }
+.uid-card:hover .uid-delcard, .uid-delcard:focus-visible { opacity:1; transform:none; }
+.uid-delcard:hover { color:${C.error}; border-color:rgba(248,113,113,.5); background:rgba(248,113,113,.14); }
+.uid-card.managing { cursor:pointer; }
+.uid-card.selected { border-color:${C.brand}; box-shadow:0 0 0 2px color-mix(in srgb,${C.brand} 35%,transparent); }
+.uid-card.managing:hover { transform:none; box-shadow:none; border-color:${C.border2}; }
+.uid-card.managing.selected:hover { border-color:${C.brand}; box-shadow:0 0 0 2px color-mix(in srgb,${C.brand} 35%,transparent); }
+.uid-check { appearance:none; position:absolute; top:8px; left:8px; z-index:2; width:24px; height:24px; padding:0; display:grid; place-items:center; border:1.5px solid ${C.border2}; border-radius:7px; background:color-mix(in srgb,${C.bgBase} 82%,transparent); color:${C.bgBase}; cursor:pointer; backdrop-filter:blur(6px); }
+.uid-check.on { background:${C.brand}; border-color:${C.brand}; }
+.uid-managebar { display:flex; align-items:center; gap:10px; margin:0 0 14px; padding:9px 12px; border-radius:12px; border:1px solid color-mix(in srgb,${C.brand} 35%,transparent); background:color-mix(in srgb,${C.brand} 8%,${C.bg1}); font-size:12.5px; color:${C.label}; }
+.uid-managebar .spacer { flex:1 1 auto; }
+.uid-managebar .uid-btn { height:30px; padding:0 12px; font-size:12px; }
 .uid-summary { margin-top:6px; font-size:12px; line-height:1.6; color:${C.label2}; }
 .uid-cardmeta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:0; padding-top:8px; }
 .uid-tag { font-size:11px; padding:2px 8px; border-radius:999px; background:color-mix(in srgb,${C.brand} 13%,transparent); color:color-mix(in srgb,${C.brand} 72%,${C.label}); }
@@ -479,20 +491,61 @@ window.__uiDemoCursor=function(){
           copyTimer.current = window.setTimeout(() => setCopied(false), 1200);
         }, () => {});
       };
+      const managing = !!props.managing;
+      const selected = !!props.selected;
+      const toggleSelect = (event) => {
+        if (event) event.stopPropagation();
+        if (props.onToggleSelect) props.onToggleSelect(design);
+      };
+      const askDelete = (event) => {
+        event.stopPropagation();
+        if (props.onAskDelete) props.onAskDelete(design);
+      };
       return h('article', {
-        className: 'uid-card',
+        className: 'uid-card' + (managing ? ' managing' : '') + (selected ? ' selected' : ''),
         'data-uid-card': design.id,
         tabIndex: 0,
         role: 'button',
-        'aria-label': '打开设计：' + design.name,
-        onClick: open,
+        'aria-label': (managing ? (selected ? '取消选择：' : '选择：') : '打开设计：') + design.name,
+        'aria-pressed': managing ? selected : undefined,
+        onClick: managing ? toggleSelect : open,
         onKeyDown: (event) => {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            open();
+            if (managing) toggleSelect(event);
+            else open();
           }
         },
       },
+        managing
+          ? h('button', {
+            type: 'button',
+            className: 'uid-check' + (selected ? ' on' : ''),
+            'aria-label': (selected ? '取消选择：' : '选择：') + design.name,
+            'aria-pressed': selected,
+            onClick: toggleSelect,
+            onKeyDown: (event) => event.stopPropagation(),
+          }, selected ? h('svg', {
+            viewBox: '0 0 24 24', width: 14, height: 14, fill: 'none',
+            stroke: 'currentColor', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round',
+          }, h('path', { d: 'M5 12.5l4.2 4.1L20 6.5' })) : null)
+          : h('button', {
+            type: 'button',
+            className: 'uid-delcard',
+            'aria-label': '删除设计：' + design.name,
+            title: '删除这个设计',
+            onClick: askDelete,
+            onKeyDown: (event) => event.stopPropagation(),
+          }, h('svg', {
+            viewBox: '0 0 24 24', width: 14, height: 14, fill: 'none',
+            stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round',
+          }, [
+            h('path', { key: 'lid', d: 'M4 7h16' }),
+            h('path', { key: 'top', d: 'M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2' }),
+            h('path', { key: 'body', d: 'M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12' }),
+            h('path', { key: 'l1', d: 'M10 11v6' }),
+            h('path', { key: 'l2', d: 'M14 11v6' }),
+          ])),
         h(PreviewFrame, { design, tokens: props.tokens }),
         h('div', { className: 'uid-cardbody' },
           h('div', { className: 'uid-cardmain' },
@@ -827,6 +880,9 @@ window.__uiDemoCursor=function(){
       const [opened, setOpened] = React.useState(null);
       const [editing, setEditing] = React.useState(null);
       const [editorOpen, setEditorOpen] = React.useState(false);
+      const [managing, setManaging] = React.useState(false);
+      const [selected, setSelected] = React.useState([]);
+      const [deleting, setDeleting] = React.useState(false);
       const themeTokens = useThemeTokens();
 
       // 输入防抖 300ms 再发请求
@@ -880,6 +936,12 @@ window.__uiDemoCursor=function(){
           const res = await fetch(LIST_URL + '?' + params.toString(), { cache: 'no-store' });
           const json = await res.json();
           if (!json.ok) throw new Error(json.error || '接口错误');
+          // 删到当前页空了：回退到最后一页
+          const nextTotal = json.total || 0;
+          if (offset > 0 && nextTotal > 0 && offset >= nextTotal) {
+            setOffset(Math.floor((nextTotal - 1) / PAGE_SIZE) * PAGE_SIZE);
+            return;
+          }
           setData({
             designs: json.designs || [],
             tags: json.tags || [],
@@ -914,7 +976,7 @@ window.__uiDemoCursor=function(){
       }, []);
 
       const removeDesign = async (design) => {
-        if (!window.confirm('确定删除「' + design.name + '」？这个操作不能撤销。')) return;
+        if (!window.confirm('确定删除「' + design.name + '」？删除后不会再出现在列表和搜索结果里。')) return;
         try {
           const res = await fetch(DELETE_URL, {
             method: 'POST',
@@ -924,9 +986,46 @@ window.__uiDemoCursor=function(){
           const json = await res.json();
           if (!json.ok) throw new Error(json.error || '删除失败');
           setOpened(null);
+          setSelected((prev) => prev.filter((id) => id !== design.id));
           load();
         } catch (err) {
           window.alert((err && err.message) || '删除失败');
+        }
+      };
+
+      const toggleSelect = React.useCallback((design) => {
+        setSelected((prev) =>
+          prev.includes(design.id) ? prev.filter((id) => id !== design.id) : prev.concat(design.id),
+        );
+      }, []);
+
+      const exitManaging = () => {
+        setManaging(false);
+        setSelected([]);
+      };
+
+      const removeSelected = async () => {
+        if (!selected.length || deleting) return;
+        if (!window.confirm('确定删除选中的 ' + selected.length + ' 项设计？删除后不会再出现在列表和搜索结果里。')) return;
+        setDeleting(true);
+        try {
+          const res = await fetch(DELETE_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ids: selected }),
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || '批量删除失败');
+          setSelected([]);
+          setManaging(false);
+          if (json.missing && json.missing.length) {
+            window.alert('有 ' + json.missing.length + ' 项没有找到（可能已被删除）。');
+          }
+          load();
+        } catch (err) {
+          window.alert((err && err.message) || '批量删除失败');
+        } finally {
+          setDeleting(false);
         }
       };
 
@@ -978,8 +1077,17 @@ window.__uiDemoCursor=function(){
             ),
             h('button', { className: 'uid-btn ghost', onClick: load }, '刷新'),
             h('button', {
+              className: 'uid-btn',
+              title: '多选后批量删除不需要的设计',
+              onClick: () => {
+                if (managing) exitManaging();
+                else setManaging(true);
+              },
+            }, managing ? '退出管理' : '管理'),
+            h('button', {
               className: 'uid-btn primary',
               onClick: () => {
+                exitManaging();
                 setEditing(null);
                 setEditorOpen(true);
               },
@@ -1001,8 +1109,35 @@ window.__uiDemoCursor=function(){
         h('div', { className: 'uid-note' },
           '做前端时 agent 会先按场景搜这里；也可以直接说「以（设计名）的形式实现」。新建设计说「新建一个设计：……」，会先读《设计规范》再用 ',
           h('code', null, 'ui_design_pro'),
-          ' 写进来。',
+          ' 写进来。删除：把鼠标移到卡片右上角点垃圾桶，或点「管理」多选批量删除；删掉的设计不会再出现在列表和搜索结果里。',
         ),
+
+        managing
+          ? h('div', { className: 'uid-managebar' },
+            h('span', null, selected.length
+              ? '已选 ' + selected.length + ' 项'
+              : '点击卡片进行多选，然后一起删除'),
+            h('span', { className: 'spacer' }),
+            h('button', {
+              className: 'uid-btn ghost',
+              disabled: selected.length === data.designs.length && data.designs.length > 0 ? false : data.designs.length === 0,
+              onClick: () => {
+                const ids = data.designs.map((d) => d.id);
+                if (selected.length === ids.length && ids.every((id) => selected.includes(id))) {
+                  setSelected([]);
+                } else {
+                  setSelected(ids);
+                }
+              },
+            }, selected.length === data.designs.length && data.designs.length > 0 ? '取消本页全选' : '全选本页'),
+            h('button', {
+              className: 'uid-btn danger',
+              disabled: !selected.length || deleting,
+              onClick: removeSelected,
+            }, deleting ? '删除中…' : '删除所选' + (selected.length ? '（' + selected.length + '）' : '')),
+            h('button', { className: 'uid-btn ghost', onClick: exitManaging }, '退出管理'),
+          )
+          : null,
 
         data.error
           ? h('div', { className: 'uid-empty' },
@@ -1031,7 +1166,11 @@ window.__uiDemoCursor=function(){
                   key: design.id,
                   design,
                   tokens: themeTokens,
+                  managing,
+                  selected: selected.includes(design.id),
                   onOpen: openDesign,
+                  onToggleSelect: toggleSelect,
+                  onAskDelete: removeDesign,
                 })),
               ),
 
