@@ -48,6 +48,7 @@ dsh plugin --profile web add /path/to/dsh-ui-design-pro
 | `search` | 按场景/关键词搜候选（返回名称/tag/场景，不带 demo） |
 | `get` | 取某项的完整提示词 + 适用场景（`includeDemo=true` 连 demo 代码一起） |
 | `create` / `update` / `delete` | 新建 / 修改 / 删除设计（自然语言即可） |
+| 删除功能 | 卡片右上角垃圾桶可单删（悬浮显示）；点「管理」进入多选模式，可全选本页/批量删除；删除后不会再出现在列表、搜索结果和 agent 检索里（含重启/重新播种后） |
 | `guide` | 读《设计规范》（写 demo 前必读） |
 | `tags` / `list` | 标签概览 / 分页浏览 |
 
