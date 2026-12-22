@@ -18,6 +18,7 @@ import {
   createDesign,
   updateDesign,
   deleteDesign,
+  deleteDesigns,
   resolveRefs,
   findReferrers,
   dataFile,
@@ -313,6 +314,22 @@ export function apply(ctx) {
         return;
       }
       const body = await readJson(req);
+      // 批量删除：{ ids: [...] } 或 { names: [...] }
+      const keys = Array.isArray(body.ids)
+        ? body.ids
+        : Array.isArray(body.names)
+          ? body.names
+          : null;
+      if (keys) {
+        if (keys.length > 200) throw new Error("一次最多删除 200 项");
+        const result = deleteDesigns(keys);
+        ok(res, {
+          deleted: result.deleted,
+          missing: result.missing,
+          count: result.deleted.length,
+        });
+        return;
+      }
       const key = body.id || body.name;
       if (!key) throw new Error("要删除哪项设计？请给 id 或 name");
       const design = deleteDesign(key);
