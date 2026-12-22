@@ -1,4 +1,3 @@
-SHA:e2227a016004246711c2048d66541fba6ed3779f
 # DSH UI 设计知识库（Pro）
 
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
@@ -15,23 +14,45 @@ SHA:e2227a016004246711c2048d66541fba6ed3779f
 
 ## 安装
 
-```bash
-# 已发布到 npm/私有 registry 时：
-dsh plugin --profile web add dsh-ui-design-pro
+> **目前尚未上架 DSH 插件市场**（投稿 PR 待审核），请用下面任一方式安装。
+
+### 方式 A：从 GitHub 源安装（推荐，已实测可用）
+
+在 DSH 插件页点「安装 / 添加」，目标填：
+
+```
+github:xuekele0717/dsh-ui-design-pro
 ```
 
-也可以从本地目录安装（把本仓库放到任意位置）：
+命令行等价写法：
 
 ```bash
-dsh plugin --profile web add /path/to/dsh-ui-design-pro
+dsh plugin --profile web add github:xuekele0717/dsh-ui-design-pro
 ```
 
-装好后重启一次 dsh web。入口有两种形态：
+### 方式 B：下载 zip 手动装
+
+1. 到 [Releases](https://github.com/xuekele0717/dsh-ui-design-pro/releases) 下载 `dsh-ui-design-pro-1.0.0.zip`；
+2. 解压出 `dsh-ui-design-pro/` 文件夹，整个放进你的 profile 的 `node_modules/`（例如 `C:/Users/<用户名>/.dsh/profiles/desktop/node_modules/dsh-ui-design-pro`）；
+3. 在同一个 profile 的 `package.json` 里，把 `dsh-ui-design-pro` 加进 `dsh.profile.bundles` 数组。
+
+### 方式 C：tgz 包
+
+```bash
+pnpm add file:D:/path/to/dsh-ui-design-pro-1.0.0.tgz
+```
+
+### 装完必看的两点
+
+1. **必须彻底退出 DSH（连托盘一起退）再启动。** 只「禁用 → 启用」不生效，索引缓存着启动那一刻的状态。
+2. **不要和 `@local/dsh-ui-design-pro` 同时启用。** 两者 patch id 都是 `ui-design-pro`，同时启用会冲突；先前手工装过 `@local/` 版本的，先移除或禁用。
+
+首次启动会把包内 `data/` 的 974 项设计播种到 `~/.dsh/storages/ui-design-pro/`，之后只读你的数据、不覆盖；删掉的设计会在 `deleted.json` 留 tombstone，重新播种也不会复活。
+
+入口有两种形态：
 
 - 装了 `@philomelcc/dsh-workbench`：出现在工作台第二行的 tab「UI设计」；
 - 没装工作台：出现在第一行系统栏（`sidebar.panellist`），点图标打开页面。
-
-首次启动会把包内 `data/` 的 974 项设计写入 `~/.dsh/storages/ui-design-pro/`，之后只读你的数据，不再覆盖。
 
 ## 界面
 
