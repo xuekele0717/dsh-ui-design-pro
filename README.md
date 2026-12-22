@@ -1,10 +1,11 @@
+SHA:e2227a016004246711c2048d66541fba6ed3779f
 # DSH UI 设计知识库（Pro）
 
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-> 本项目是 [@philomelcc/dsh-ui-design](https://github.com/philomelcc/dsh-ui-design)（MIT）的**衍生增强版**：在原 200 项设计的基础上扩充到 400+ 项，工具名由 `ui_design` 改为 `ui_design_pro`，并增加了「相关设计」校验。原项目版权归 philomelcc，本版本沿用 MIT 许可，详见 [LICENSE](./LICENSE)。
+> 本项目是 [@philomelcc/dsh-ui-design](https://github.com/philomelcc/dsh-ui-design)（MIT）的**衍生增强版**：在原 200 项设计的基础上扩充到 974 项，工具名由 `ui_design` 改为 `ui_design_pro`，并增加了「相关设计」校验。原项目版权归 philomelcc，本版本沿用 MIT 许可，详见 [LICENSE](./LICENSE)。
 
-给 DeepSeek Harness（dsh）用的前端设计知识库：**400+ 项可复用设计**，每项带 tag、可交互 demo、适用/不适用场景和一套实现提示词。装进 dsh 后，agent 做前端 UI 任务前会先按场景检索，拿 demo 和 prompt 当实现依据。
+给 DeepSeek Harness（dsh）用的前端设计知识库：**974 项可复用设计**，每项带 tag、可交互 demo、适用/不适用场景和一套实现提示词。装进 dsh 后，agent 做前端 UI 任务前会先按场景检索，拿 demo 和 prompt 当实现依据。
 
 ## 给谁用
 
@@ -30,7 +31,7 @@ dsh plugin --profile web add /path/to/dsh-ui-design-pro
 - 装了 `@philomelcc/dsh-workbench`：出现在工作台第二行的 tab「UI设计」；
 - 没装工作台：出现在第一行系统栏（`sidebar.panellist`），点图标打开页面。
 
-首次启动会把包内 `data/` 的 400+ 项设计写入 `~/.dsh/storages/ui-design-pro/`，之后只读你的数据，不再覆盖。
+首次启动会把包内 `data/` 的 974 项设计写入 `~/.dsh/storages/ui-design-pro/`，之后只读你的数据，不再覆盖。
 
 ## 界面
 
@@ -83,7 +84,7 @@ dsh plugin --profile web add /path/to/dsh-ui-design-pro
 
 - 包内 `data/`：初始设计库（`index.json` 元数据 + `designs/<id>.json` 单条完整内容），`synonyms.json` 是检索同义词表，别删。
 - 运行时 `~/.dsh/storages/ui-design-pro/`：同结构，你的增删改都在这里，升级不覆盖。
-- 400+ 项时索引约 860KB，可一次加载；单条 demo 按需读取（2000 项时约 1.8MB，仍然能一次进内存）。
+- 974 项时索引约 860KB，可一次加载；单条 demo 按需读取（2000 项时约 1.8MB，仍然能一次进内存）。
 
 ## 贡献
 
